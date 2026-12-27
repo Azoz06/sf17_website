@@ -1,71 +1,123 @@
 # موقع الملتقى العلمي السابع عشر (SF17)
 
-موقع التسجيل وإدارة المشاركات في الملتقى العلمي 17 بجامعة الملك سعود. الواجهة صفحات HTML وJavaScript، والخلفية Google Apps Script مع Firebase وGoogle Drive.
+موقع تسجيل المشاركات ومراجعتها للملتقى العلمي 17 بجامعة الملك سعود.
+
+![المطلوب من الجامعة: تحويل قواعد البيانات إلى SQL وتحويل خدمات Backend إلى Laravel](docs/university-requirement.svg)
+
+## التقنيات الحالية
+
+| الطبقة | التقنية |
+|---|---|
+| الواجهة | HTML وJavaScript، مع Tailwind في صفحة التسجيل |
+| الخلفية | Google Apps Script (V8) |
+| قاعدة البيانات | Firebase Realtime Database |
+| الحسابات | Firebase Authentication (Identity Toolkit) |
+| المرفقات | Google Drive |
 
 ## هيكل المشروع
 
 ```
-sf17_website/
-├── README.md
-└── sf17-home/                 جذر الموقع
-    ├── home.html
-    ├── README.md
-    ├── database.rules.json
-    ├── test.sql
-    ├── apps-script/           الخلفية
-    ├── web/                   الصفحات والسكربتات والبيانات
-    ├── img/                   الشعارات
-    ├── thmanyahsans/          الخطوط
-    ├── tools/                 أدوات مساعدة
-    └── tests/                 الاختبارات
+.
+├── home.html            الصفحة الرئيسية
+├── web/
+│   ├── index.html       تسجيل المشاركة
+│   ├── html/            login.html · dashboard.html
+│   ├── js/              config.js · catalog.js
+│   └── data/            home.json
+├── apps-script/         الخلفية
+├── img/                 sf17-logo.png · sf17-logo2.png
+├── thmanyahsans/        خط ثمانية سانس (otf و woff2)
+├── tools/               patch-code-gs.js
+├── tests/               quota.test.js
+└── test.sql             فارغ
 ```
 
-## ملفات `sf17-home/`
+## ملفات الخلفية
 
 | الملف | الوظيفة |
 |---|---|
-| `home.html` | الصفحة الرئيسية: عن الملتقى، المسارات، الجدول الزمني، الأخبار، الفريق، الأسئلة الشائعة |
-| `README.md` | خطوات التشغيل والنشر |
-| `database.rules.json` | قواعد صلاحيات Firebase Realtime Database |
-| `test.sql` | ملف فارغ |
+| `code.gs` | التسجيل ورفع المرفقات وقائمة الإدارة |
+| `Workflow.gs` | نقطة الدخول `doPost`، والمراجعة، والإسناد، والسجل، والبريد |
+| `Catalog.gs` | المحاور والمسارات والملفات المطلوبة (مطابق لـ `web/js/catalog.js`) |
+| `Quota.gs` | التحقق من الهوية وحد المشاركات |
+| `Accounts.gs` | إنشاء الحسابات والأدوار |
+| `sf17-accounts.gs` | تعديل الحسابات وحذفها وسجل الدخول |
+| `sf17-mfa.gs` | التحقق بخطوتين |
+| `Diagnose.gs` | فحص الأعطال |
+| `appsscript.json` | إعدادات المشروع وصلاحياته |
 
-## `apps-script/` (الخلفية)
+## المحاور والمسارات
 
-| الملف | الوظيفة |
+| المحور | المسارات (الرمز) |
 |---|---|
-| `code.gs` | الخلفية الأساسية: استقبال التسجيل ورفع المرفقات إلى Drive وحفظ البيانات |
-| `Workflow.gs` | نقطة استقبال الطلبات `doPost`، ودورة المراجعة، وإسناد المراجعين، وسجل العمليات، والبريد |
-| `Catalog.gs` | دليل المحاور والمسارات والرموز والملفات المطلوبة والكليات (نسخة مطابقة لـ `web/js/catalog.js`) |
-| `Quota.gs` | التحقق من الهوية الوطنية، وحد أقصى 4 مشاركات للشخص |
-| `Accounts.gs` | إنشاء الحسابات والأدوار (user, reference, admin, superadmin) |
-| `sf17-accounts.gs` | إضافة للوحة التحكم: تعديل الحسابات وحذفها وسجل الدخول |
-| `sf17-mfa.gs` | التحقق بخطوتين (رمز OTP وتطبيق المصادقة TOTP) |
-| `Diagnose.gs` | فحص يدوي لمعرفة الخطوة المتعطلة |
-| `appsscript.json` | إعدادات المشروع: المنطقة الزمنية والصلاحيات وطريقة النشر |
+| الأبحاث العلمية (A) | العلوم الصحية (AC)، الأساسية والهندسية (AA)، الإنسانية والاجتماعية (AB) |
+| الابتكارات (B) | البكالوريوس (BA)، الدراسات العليا (BB) |
+| الموهبة والإبداع (C) | الأفلام الوثائقية (CD)، الإلقاء والخطابة (CB)، القصة القصيرة (CC)، الرسم والتصوير (CA)، التصميم الجرافيكي (CE)، الحرف التراثية (CF) |
+| المحور الخاص (S) | بدون مسارات |
 
-## `web/` (الواجهة)
+## قواعد العمل
 
-| الملف | الوظيفة |
+- البريد المقبول: `ksu.edu.sa` و `student.ksu.edu.sa`.
+- حد المشاركات للشخص 4، ولا يتكرر المسار نفسه، ويشمل ذلك أعضاء الفريق.
+- الهوية الوطنية لا تُخزن كنص صريح في فهرس الحصص، بل كبصمة HMAC-SHA256.
+- الأدوار: `user` و `reference` و `admin` و `superadmin`.
+- حالات المشاركة: `Submitted` ← `Under Review` ← `Approved` أو `Rejected` أو `Requires Modification` ← `Resubmitted` ← `Under Review`.
+
+## خدمات Backend
+
+كلها طلبات `POST` لرابط واحد، ويحدد الحقل `action` العملية.
+
+| المجموعة | العمليات |
 |---|---|
-| `index.html` | نموذج تسجيل المشاركة |
-| `html/login.html` | تسجيل الدخول |
-| `html/dashboard.html` | لوحة التحكم حسب دور المستخدم |
-| `js/config.js` | الإعدادات العامة: رابط الخلفية وروابط النماذج (لا توضع فيه أسرار) |
-| `js/catalog.js` | دليل المحاور والمسارات للمتصفح |
-| `data/home.json` | محتوى الصفحة الرئيسية |
+| التسجيل | `check` `register` `status` `uploadStart` `chunk` |
+| الإدارة | `adminList` `adminRetry` `auditList` |
+| الحسابات | `acctCreate` `acctSetRole` `acctActive` `acctList` `acctUpdate` `acctDelete` |
+| المراجعة | `rvAssign` `rvAct` `rvReviewers` |
+| لوحة التحكم | `sf17Caps` `sf17List` `sf17GeoLog` |
+| التحقق | `mfaStart` `mfaStatus` `mfaLogout` `otpSend` `otpVerify` `totpSetup` `totpConfirm` `totpVerify` `totpDisable` |
+| الشروط | `termsAccept` `termsBump` |
 
-## `img/` و `thmanyahsans/`
+## هيكل البيانات الحالي
 
-- `sf17-logo.png` و `sf17-logo2.png`: شعارا الملتقى.
-- خط ثمانية سانس بخمسة أوزان (Light, Regular, Medium, Bold, Black)، وكل وزن بصيغتي `otf` و `woff2`.
+| المسار | المحتوى |
+|---|---|
+| `participations/{number}` | سجل المشاركة |
+| `users/{uid}` | المستخدمون |
+| `system/counters` | تسلسل أرقام الطلبات |
+| `system/quota` | حصص المشاركين |
+| `system/reviewers` | المراجعون |
+| `system/submissions` | منع تكرار الإرسال |
+| `system/registrants` | منع تكرار التسجيل |
+| `system/uploads` | جلسات الرفع |
+| `system/audit` | سجل العمليات |
 
-## `tools/` و `tests/`
+## خطة التحويل المقترحة
 
-- `patch-code-gs.js`: يطبّق 5 تعديلات على `code.gs` لربطه بالملفات الجديدة.
-- `quota.test.js`: اختبار منطق حد المشاركات. التشغيل: `node tests/quota.test.js`
+### قواعد البيانات إلى SQL
 
-## ملاحظات
+الجداول المقترحة: `users`، `tracks`، `participations`، `participation_members`، `attachments`، `review_histories`، `audit_logs`، `upload_sessions`.
 
-- لا يوجد مجلد CSS مستقل؛ التنسيقات مكتوبة داخل صفحات HTML، وصفحة التسجيل تستخدم Tailwind أيضًا.
-- مسارات الملفات تبدأ من `sf17-home/`، لذلك يجب نشره على أنه جذر الموقع.
-- خطوات النشر والإعداد في [`sf17-home/README.md`](sf17-home/README.md).
+- يُفرض منع تكرار المسار بقيد فريد على (بصمة الهوية، رمز المسار).
+- يُفرض حد الأربع مشاركات داخل Transaction.
+
+### الخلفية إلى Laravel
+
+| الحالي | البديل في Laravel |
+|---|---|
+| `doPost` و `action` | مسارات REST في `routes/api.php` |
+| Firebase Authentication | Sanctum |
+| الأدوار | Policies و Gates |
+| `Quota.gs` | Service مع Database Transaction |
+| `Workflow.gs` | Services و Events |
+| البريد | Mailables و Queues |
+| Google Drive | Laravel Storage |
+
+## التشغيل والاختبار
+
+- الموقع: يُنشر جذر المستودع كما هو لأن المسارات تبدأ من `/`.
+- الخلفية: تُرفع ملفات `apps-script/` وتُنشر Web app، ثم يوضع رابطها في `web/js/config.js`.
+- خصائص السكربت: `ID_PEPPER` و `FIREBASE_API_KEY` و `FIREBASE_PROJECT_ID` و `FIREBASE_DB_URL` و `APP_BASE_URL` و `SUPERADMIN_EMAIL` و `SUPERADMIN_NAME`.
+- أول تشغيل: نفّذ `setup()` ثم `bootstrapSuperAdmin()`.
+- الاختبار: `node tests/quota.test.js`
+
+> لا تُرفع كلمات المرور أو قيمة `ID_PEPPER` أو بيانات المشاركين إلى المستودع.
