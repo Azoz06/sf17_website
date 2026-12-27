@@ -430,7 +430,7 @@ const dateF=(scope,key,label)=>flt(scope,key,label,`<input % type="date" value="
 /* ───── الطلبات ───── */
 const reqTitle=()=>me.role==='user'?'مشاركاتي':me.role==='reference'?'الطلبات المسندة':'المشاركات';
 const trackOf=r=>`${r.categoryName||''} — ${r.trackName||''}${r.variantName?' ('+r.variantName+')':''}`;
-const newSubmission=()=>me.role==='user'&&listState==='ready'&&list.length<QUOTA?`<a class="btn primary" href="/index.html">${ic('fa-plus')} تقديم مشاركة جديدة</a>`:'';
+const newSubmission=()=>me.role==='user'&&listState==='ready'&&list.length<QUOTA?`<a class="btn primary" href="/web/index.html">${ic('fa-plus')} تقديم مشاركة جديدة</a>`:'';
 function reqCols(){
  const c=[{t:'الرقم',v:r=>r.requestNumber,h:r=>ltr(r.requestNumber)}];
  if(me.role!=='user')c.push({t:'المشارك',v:r=>r.nameAr,h:r=>na(r.nameAr)});
