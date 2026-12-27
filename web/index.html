@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشاركة في الملتقى العلمي 17</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @font-face {
+            font-family: 'thmanyahsans';
+            src: url('/thmanyahsans/thmanyahsans-Regular.woff2') format('woff2'), url('/thmanyahsans/thmanyahsans-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'thmanyahsans';
+            src: url('/thmanyahsans/thmanyahsans-Bold.woff2') format('woff2'), url('/thmanyahsans/thmanyahsans-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-display: swap
+        }
+
+        :root {
+            --cyan: #00D1FF;
+            --blue: #0084BD;
+            --navy: #002670;
+            --tint: #E6F8FF;
+            --success: #16a34a;
+            --danger: #ef4444
+        }
+
+        html,
+        body,
+        * {
+            font-family: "thmanyahsans", "IBM Plex Sans Arabic", Arial, sans-serif
+        }
+
+        body {
+            background: linear-gradient(160deg, var(--navy), var(--blue));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            margin: 0
+        }
+
+        .form-card {
+            background: #fff;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .5);
+            width: 100%;
+            max-width: 850px;
+            overflow: hidden
+        }
+
+        .logo-wrap {
+            display: flex;
+            justify-content: center
+        }
+
+        .logo-wrap img {
+            max-width: 60%;
+            max-height: 60%;
+            object-fit: contain
+        }
+
+        .stepper-container {
+            background: #f9fafb;
+            padding: 1.25rem;
+            border-bottom: 1px solid #edf2f7
+        }
+
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto
+        }
+
+        .stepper::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            transform: translateY(-50%);
+            z-index: 1
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #94a3b8;
+            transition: all .3s;
+            font-size: .875rem
+        }
+
+        .step-item.active {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--tint);
+            transform: scale(1.1)
+        }
+
+        .step-item.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff
+        }
+
+        .form-step {
+            display: none
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn .4s ease-out
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .field-section {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            background: #fff
+        }
+
+        .field-section+.field-section {
+            margin-top: 1.25rem
+        }
+
+        .field-section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: .95rem;
+            padding-bottom: .75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #f1f5f9
+        }
+
+        .field-section-title i {
+            width: 1.9rem;
+            height: 1.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: var(--tint);
+            color: var(--blue)
+        }
+
+        .option-card {
+            border: 1.5px solid #e5e7eb;
+            transition: all .15s;
+            cursor: pointer;
+            position: relative;
+            background: #fff
+        }
+
+        .option-card:hover {
+            border-color: var(--cyan)
+        }
+
+        .option-card.selected {
+            border-color: var(--blue);
+            background: var(--tint)
+        }
+
+        .option-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: #fff;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            filter: brightness(1.1)
+        }
+
+        .btn-primary:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        @media(max-width:640px) {
+            .btn-group {
+                flex-direction: column-reverse;
+                gap: 12px
+            }
+
+            .btn-group button {
+                width: 100%;
+                padding: 1rem
+            }
+        }
+
+        .agreement-box {
+            border: 1.5px solid #fca5a5;
+            background: #fef2f2;
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px
+        }
+
+        .agreement-box input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: var(--blue)
+        }
+
+        .helper-note {
+            background: var(--tint);
+            border: 1px solid #b9ecff;
+            color: var(--navy);
+            font-size: .78rem;
+            font-weight: 600;
+            border-radius: .75rem;
+            padding: .75rem 1rem;
+            margin-top: .5rem;
+            line-height: 1.8
+        }
+
+        .helper-note ul {
+            margin: 0;
+            padding: 0 1rem 0 0;
+            list-style: disc
+        }
+
+        .helper-note a,
+        .tpl-link {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 700
+        }
+
+        .notice-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-size: .85rem;
+            font-weight: 700;
+            border-radius: 1rem;
+            padding: 1rem;
+            line-height: 1.8;
+            margin-top: 1rem
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, var(--tint), #fff);
+            border: 1px solid #b9ecff;
+            border-radius: 1.25rem;
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 1.5rem
+        }
+
+        .intro-box h3 {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: .4rem
+        }
+
+        .intro-box p {
+            color: #475569;
+            font-size: .8rem;
+            line-height: 1.8
+        }
+
+        .has-error input:not([type=radio]):not([type=checkbox]),
+        .has-error textarea,
+        .has-error select {
+            border-color: var(--danger) !important
+        }
+
+        .has-error .option-card,
+        .has-error .agreement-box,
+        .has-error .file-box {
+            border-color: var(--danger) !important
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: .8rem;
+            font-weight: 600;
+            margin-top: .4rem;
+            display: none
+        }
+
+        .has-error .error-text {
+            display: block
+        }
+
+        .q-label {
+            display: block;
+            font-weight: 700;
+            font-size: .875rem;
+            margin-bottom: .5rem;
+            color: #111827
+        }
+
+        .q-input {
+            width: 100%;
+            padding: .85rem;
+            border: 1px solid #e5e7eb;
+            border-radius: .85rem;
+            outline: none;
+            transition: all .2s;
+            font-size: .85rem;
+            background: #fff
+        }
+
+        .q-input:focus {
+            box-shadow: 0 0 0 2px var(--blue);
+            border-color: var(--blue)
+        }
+
+        .file-box {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: .85rem;
+            padding: .85rem;
+            background: #f8fafc;
+            font-size: .85rem
+        }
+
+        .form-group+.form-group {
+            margin-top: 1.4rem
+        }
+
+        .conditional-block {
+            display: none
+        }
+
+        .conditional-block.active {
+            display: block
+        }
+
+        .sub-block {
+            margin-top: 1.4rem
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px
+        }
+
+        .file-info { margin-top: .4rem; font-size: .75rem; color: #475569; font-weight: 600; line-height: 1.8; overflow-wrap: anywhere }
+        .file-info button, .link-btn { color: var(--blue); text-decoration: underline; font-weight: 700; margin-inline-start: .5rem }
+        .file-box input { max-width: 100% }
+        .tpl-pending { color: #94a3b8; font-weight: 600 }
+        .progress { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: .75rem }
+        .progress > div { height: 100%; width: 0; background: var(--blue); transition: width .2s }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <div class="stepper-container" id="stepperSection" style="display:none">
+            <div class="stepper" id="stepper"></div>
+        </div>
+
+        <form id="partForm" class="p-6 md:p-10" novalidate>
+
+            <!-- ===== الخطوة 1: القسم الأساسي ===== -->
+            <div class="form-step active" data-step="1">
+                <div class="text-center space-y-6">
+                    <div class="logo-wrap"><img src="/img/sf17-logo.png" alt="Logo"></div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#002670]">المشاركة في الملتقى العلمي 17</h1>
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-right">
+                        <p class="text-amber-800 text-xs md:text-sm leading-relaxed font-bold">
+                            <i class="fas fa-info-circle ml-1"></i>
+                            تقديم هذا الطلب لا يعني القبول النهائي حيث تخضع جميع الطلبات للمراجعة والتقييم من قبل اللجنة
+                            المختصة
+                        </p>
+                    </div>
+
+                    <div class="text-right mt-6">
+                        <div class="field-section">
+                            <div class="field-section-title"><i class="fas fa-user"></i> البيانات الأساسية</div>
+
+                            <div class="form-group" data-req="name-ar">
+                                <label class="q-label">الاسم رباعي - عربي</label>
+                                <input type="text" class="q-input" name="nameAr"
+                                    placeholder="الاسم الأول واسم الأب والجد والعائلة">
+                                <p class="error-text">يرجى إدخال الاسم رباعيًا بالعربية</p>
+                            </div>
+                            <div class="form-group" data-req="name-en">
+                                <label class="q-label">الاسم رباعي - إنجليزي</label>
+                                <input type="text" class="q-input" name="nameEn" dir="ltr" style="text-align:right"
+                                    placeholder="First, Father, Grandfather, Family">
+                                <p class="error-text">يرجى إدخال الاسم رباعيًا بالإنجليزية</p>
+                            </div>
+                            <div class="form-group" data-req="phone">
+                                <label class="q-label">رقم الجوال</label>
+                                <input type="tel" class="q-input" name="phone" placeholder="05xxxxxxxx"
+                                    inputmode="numeric" maxlength="10" autocomplete="tel">
+                                <p class="error-text">رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام</p>
+                                <p class="helper-note"><i class="fas fa-circle-info ml-1"></i> يجب ان رقم مفعل على تطبيق
+                                    واتساب وقابل لاستقبال المكالمات</p>
+                            </div>
+
+                            <div class="form-group" data-req="email">
+                                <label class="q-label">البريد الإلكتروني الجامعي</label>
+                                <input type="email" class="q-input" name="email" dir="ltr" style="text-align:right"
+                                    placeholder="name@student.ksu.edu.sa" autocomplete="email" autocapitalize="off"
+                                    spellcheck="false" maxlength="90">
+                                <p class="error-text">يرجى إدخال بريد جامعي ينتهي بـ <bdi>@ksu.edu.sa</bdi> أو <bdi>@student.ksu.edu.sa</bdi></p>
+                            </div>
+                            <div class="form-group" data-req="nid">
+                                <label class="q-label">رقم الهوية الوطنية / الإقامة</label>
+                                <input type="text" class="q-input" name="nationalId" dir="ltr" style="text-align:right" inputmode="numeric" maxlength="10" autocomplete="off">
+                                <p class="error-text">رقم الهوية غير صحيح (10 أرقام)</p>
+                            </div>
+
+                            <div class="form-group" data-req="radio">
+                                <label class="q-label">هل أنت من ذوي الإعاقة، وتحتاج لتسهيلات إضافية؟</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="option-card p-3 rounded-xl flex items-center justify-center"><input
+                                            type="radio" name="disability" value="نعم"><span
+                                            class="text-sm font-bold">نعم</span></label>
+                                    <label class="option-card p-3 rounded-xl flex items-center justify-center"><input
+                                            type="radio" name="disability" value="لا"><span
+                                            class="text-sm font-bold">لا</span></label>
+                                </div>
+                                <p class="error-text">يرجى تحديد الإجابة</p>
+                            </div>
+                            <div class="conditional-block" data-when="disability=نعم">
+                                <div class="form-group sub-block" data-req="text">
+                                    <label class="q-label">ما هي التسهيلات المطلوبة؟</label>
+                                    <textarea rows="3" class="q-input" name="disabilityDetails"></textarea>
+                                    <p class="error-text">يرجى ذكر التسهيلات المطلوبة</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field-section">
+                            <div class="field-section-title"><i class="fas fa-graduation-cap"></i> البيانات الأكاديمية
+                            </div>
+                            <div class="form-group" data-req="select">
+                                <label class="q-label">المرحلة الدراسية</label>
+                                <select class="q-input" name="stage">
+                                    <option value="">اختر المرحلة الدراسية</option>
+                                    <option>السنة الأولى المشتركة</option>
+                                    <option>الدبلوم</option>
+                                    <option>البكالوريوس</option>
+                                    <option>دبلوم عالي</option>
+                                    <option>ماجستير</option>
+                                    <option>دكتوراه</option>
+                                </select>
+                                <p class="error-text">يرجى اختيار المرحلة الدراسية</p>
+                            </div>
+                            <div class="form-group" data-req="select">
+                                <label class="q-label">الكلية</label>
+                                <select class="q-input" name="college">
+                                    <option value="">اختر الكلية</option>
+                                    <option>السنة الأولى المشتركة</option>
+                                    <option>كلية السياحة والآثار</option>
+                                    <option>كلية اللغات وعلومها</option>
+                                    <option>كلية الحقوق والعلوم السياسية</option>
+                                    <option>كلية التربية</option>
+                                    <option>كلية علوم الرياضة والنشاط البدني</option>
+                                    <option>كلية العلوم الإنسانية والاجتماعية</option>
+                                    <option>كلية الفنون</option>
+                                    <option>كلية إدارة الأعمال</option>
+                                    <option>كلية العمارة والتخطيط</option>
+                                    <option>كلية علوم الحاسب والمعلومات</option>
+                                    <option>كلية الهندسة</option>
+                                    <option>كلية العلوم</option>
+                                    <option>كلية علوم الأغذية والزراعة</option>
+                                    <option>كلية الأمير سلطان بن عبدالعزيز للخدمات الطبية الطارئة</option>
+                                    <option>كلية الصيدلة</option>
+                                    <option>كلية العلوم الطبية التطبيقية</option>
+                                    <option>كلية التمريض</option>
+                                    <option>كلية طب الاسنان</option>
+                                    <option>كلية الدراسات التطبيقية</option>
+                                    <option>كلية الهندسة التطبيقية</option>
+                                    <option>كلية إدارة الأعمال التطبيقية</option>
+                                    <option>كلية علوم الحاسب التطبيقية</option>
+                                    <option>عمادة السنة المشتركة و العلوم الأساسية</option>
+                                </select>
+                                <p class="error-text">يرجى اختيار الكلية</p>
+                            </div>
+                            <div class="form-group" data-req="select">
+                                <label class="q-label">المستوى الدراسي</label>
+                                <select class="q-input" name="level">
+                                    <option value="">اختر المستوى الدراسي</option>
+                                    <option>المستوى الأول</option>
+                                    <option>المستوى الثاني</option>
+                                    <option>المستوى الثالث</option>
+                                    <option>المستوى الرابع</option>
+                                    <option>المستوى الخامس</option>
+                                    <option>المستوى السادس</option>
+                                    <option>المستوى السابع</option>
+                                    <option>المستوى الثامن</option>
+                                    <!-- <option>لا ينطبق</option> -->
+                                </select>
+                                <p class="error-text">يرجى اختيار المستوى الدراسي</p>
+                            </div>
+                        </div>
+
+                        <div class="field-section">
+                            <div class="field-section-title"><i class="fas fa-users"></i> نوع المشاركة</div>
+                            <div class="form-group" data-req="radio">
+                                <label class="q-label">المشاركة مقدمة من</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="option-card p-3 rounded-xl flex items-center justify-center"><input
+                                            type="radio" name="submitter" value="طالب/ـة واحد/ة"><span
+                                            class="text-sm font-bold">طالب/ـة واحد/ة</span></label>
+                                    <label class="option-card p-3 rounded-xl flex items-center justify-center"><input
+                                            type="radio" name="submitter" value="مشتركة بين مجموعة طلبة"><span
+                                            class="text-sm font-bold">مشتركة بين مجموعة طلبة</span></label>
+                                </div>
+                                <p class="error-text">يرجى تحديد نوع المشاركة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="go(1)"
+                        class="btn-primary w-full py-4 rounded-xl text-lg font-bold mt-4 shadow-lg">ابدأ التقديم <i
+                            class="fas fa-arrow-left mr-2"></i></button>
+                </div>
+            </div>
+
+            <!-- ===== الخطوة 2: بيانات المشاركين (للمجموعات فقط) ===== -->
+            <div class="form-step" data-step="2">
+                <div class="mb-6 text-right">
+                    <h2 class="text-xl md:text-2xl font-bold text-[#002670]">بيانات المشاركين</h2>
+                    <p class="text-gray-500 text-sm">تظهر هذه الخطوة للمشاركات المشتركة بين مجموعة طلبة</p>
+                </div>
+                <div class="field-section text-right">
+                    <div class="field-section-title"><i class="fas fa-people-group"></i> المجموعة</div>
+                    <div class="helper-note" style="margin-top:0;margin-bottom:1.25rem"><i
+                            class="fas fa-circle-info ml-1"></i> في حال التقديم من مجموعة مشتركة من الطلبة، يجب أن يكون
+                        تسجيل المشاركة من قبل المشارك الرئيسي، وسيتم التعامل معه لتمثيل المجموعة في كافة الإجراءات.
+                    </div>
+                    <div class="form-group" data-req="number">
+                        <label class="q-label">عدد المشاركين</label>
+                        <input type="number" class="q-input" name="participantsCount" min="2" max="50"
+                            inputmode="numeric">
+                        <p class="error-text">يرجى إدخال عدد المشاركين (2 فأكثر)</p>
+                    </div>
+                    <div id="membersBox"></div>
+                    <div class="form-group" data-req="file">
+                        <label class="q-label">ملف بيانات المشاركين</label>
+                        <p class="text-xs text-gray-500 mb-2"><span data-tpl="participants">تحميل نموذج بيانات المشاركين</span> ثم عبّئه وارفعه هنا.</p>
+                        <div class="file-box"><input type="file" name="participantsFile" data-field="participants"
+                                accept=".xlsx,.xls,.csv,.pdf,.doc,.docx"></div>
+                        <p class="error-text">يرجى رفع ملف بيانات المشاركين</p>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8 btn-group">
+                    <button type="button" onclick="back(2)"
+                        class="btn-secondary px-8 py-3 rounded-xl font-bold">السابق</button>
+                    <button type="button" onclick="go(2)"
+                        class="btn-primary px-10 py-3 rounded-xl font-bold">التالي</button>
+                </div>
+            </div>
+
+            <!-- ===== الخطوة 3: محور المشاركة ===== -->
+            <div class="form-step" data-step="3">
+                <div class="mb-6 text-right">
+                    <h2 class="text-xl md:text-2xl font-bold text-[#002670]">محور المشاركة</h2>
+                    <p class="text-gray-500 text-sm">اختر المحور الذي تشارك فيه</p>
+                </div>
+                <div class="form-group" data-req="radio">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right" id="categoryOptions"></div>
+                    <p class="error-text">يرجى اختيار المحور</p>
+                </div>
+
+                <div class="text-right">
+                    <div id="categoryDetails"></div>
+                    <div id="variantBox"></div>
+                </div>
+
+                <div class="flex justify-between mt-8 btn-group">
+                    <button type="button" onclick="back(3)"
+                        class="btn-secondary px-8 py-3 rounded-xl font-bold">السابق</button>
+                    <button type="button" onclick="go(3)"
+                        class="btn-primary px-10 py-3 rounded-xl font-bold">التالي</button>
+                </div>
+            </div>
+
+            <!-- ===== الخطوة 4: ملفات المسار ===== -->
+            <div class="form-step" data-step="4">
+                <div class="mb-6 text-right">
+                    <h2 class="text-xl md:text-2xl font-bold text-[#002670]" id="trackTitle">ملفات المشاركة</h2>
+                    <p class="text-gray-500 text-sm">ارفع الملفات المطلوبة</p>
+                </div>
+
+                <div id="fileFields" class="text-right"></div>
+
+                <div class="flex justify-between mt-8 btn-group">
+                    <button type="button" onclick="back(4)"
+                        class="btn-secondary px-8 py-3 rounded-xl font-bold">السابق</button>
+                    <button type="button" onclick="go(4)"
+                        class="btn-primary px-10 py-3 rounded-xl font-bold">التالي</button>
+                </div>
+            </div>
+
+            <!-- ===== الخطوة 5: القسم الأخير ===== -->
+            <div class="form-step" data-step="5">
+                <div class="mb-6 text-right">
+                    <h2 class="text-xl md:text-2xl font-bold text-[#002670]">إتمام الطلب</h2>
+                    <p class="text-gray-500 text-sm">آخر خطوة قبل إرسال مشاركتك</p>
+                </div>
+                <div class="text-right">
+                    <div class="field-section">
+                        <div class="field-section-title"><i class="fas fa-robot"></i> الذكاء الاصطناعي</div>
+                        <div class="form-group" data-req="radio">
+                            <label class="q-label">هل تم استخدام الذكاء الاصطناعي في إعداد العمل؟</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="option-card p-3 rounded-xl flex items-center justify-center"><input
+                                        type="radio" name="aiUsed" value="نعم"><span
+                                        class="text-sm font-bold">نعم</span></label>
+                                <label class="option-card p-3 rounded-xl flex items-center justify-center"><input
+                                        type="radio" name="aiUsed" value="لا"><span
+                                        class="text-sm font-bold">لا</span></label>
+                            </div>
+                            <p class="error-text">يرجى تحديد الإجابة</p>
+                        </div>
+                        <div class="conditional-block" data-when="aiUsed=نعم">
+                            <div class="form-group sub-block" data-req="text">
+                                <label class="q-label">اذكر مكان استخدامه</label>
+                                <textarea rows="3" class="q-input" name="aiDetails"></textarea>
+                                <p class="error-text">يرجى ذكر مكان استخدام الذكاء الاصطناعي</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field-section">
+                        <div class="field-section-title"><i class="fas fa-bullhorn"></i> كيف تعرفت على الملتقى العلمي؟
+                        </div>
+                        <div class="form-group" data-req="radio">
+                            <div class="grid grid-cols-1 gap-2.5">
+                                <label class="option-card p-3 rounded-xl flex items-center gap-3"><input type="radio"
+                                        name="heard" value="عضو هيئة تدريس"><span class="text-sm font-bold">اسم عضو هيئة
+                                        التدريس</span></label>
+                                <label class="option-card p-3 rounded-xl flex items-center gap-3"><input type="radio"
+                                        name="heard" value="الإعلان عبر البريد الإلكتروني والشاشات"><span
+                                        class="text-sm font-bold">من الإعلان عبر البريد الإلكتروني
+                                        والشاشات</span></label>
+                                <label class="option-card p-3 rounded-xl flex items-center gap-3"><input type="radio"
+                                        name="heard" value="منصة X"><span class="text-sm font-bold">من منصة
+                                        X</span></label>
+                                <label class="option-card p-3 rounded-xl flex items-center gap-3"><input type="radio"
+                                        name="heard" value="الحملات التعريفية في الكليات"><span
+                                        class="text-sm font-bold">من الحملات التعريفية في الكليات</span></label>
+                                <label class="option-card p-3 rounded-xl flex items-center gap-3"><input type="radio"
+                                        name="heard" value="نادي / مبادرة طلابية"><span class="text-sm font-bold">نادي /
+                                        مبادرة طلابية</span></label>
+                                <label class="option-card p-3 rounded-xl flex items-center gap-3"><input type="radio"
+                                        name="heard" value="أخرى"><span class="text-sm font-bold">أخرى</span></label>
+                            </div>
+                            <p class="error-text">يرجى تحديد الإجابة</p>
+                        </div>
+
+                        <div class="conditional-block" data-when="heard=عضو هيئة تدريس">
+                            <div class="form-group sub-block" data-req="text">
+                                <label class="q-label">اسم عضو هيئة التدريس</label>
+                                <input type="text" class="q-input" name="facultyName">
+                                <p class="error-text">يرجى إدخال اسم عضو هيئة التدريس</p>
+                            </div>
+                            <div class="form-group" data-req="text">
+                                <label class="q-label">الكلية</label>
+                                <input type="text" class="q-input" name="facultyCollege">
+                                <p class="error-text">يرجى إدخال الكلية</p>
+                            </div>
+                            <div class="form-group" data-req="text">
+                                <label class="q-label">القسم</label>
+                                <input type="text" class="q-input" name="facultyDept">
+                                <p class="error-text">يرجى إدخال القسم</p>
+                            </div>
+                        </div>
+                        <div class="conditional-block" data-when="heard=الحملات التعريفية في الكليات">
+                            <div class="form-group sub-block" data-req="select">
+                                <label class="q-label">اختر الكلية</label>
+                                <select class="q-input" name="heardCollege" id="heardCollege">
+                                    <option value="">اختر الكلية</option>
+                                </select>
+                                <p class="error-text">يرجى اختيار الكلية</p>
+                            </div>
+                        </div>
+                        <div class="conditional-block" data-when="heard=نادي / مبادرة طلابية">
+                            <div class="form-group sub-block" data-req="text">
+                                <label class="q-label">اسم النادي أو المبادرة الطلابية</label>
+                                <input type="text" class="q-input" name="heardClubName" maxlength="150">
+                                <p class="error-text">يرجى إدخال اسم النادي أو المبادرة الطلابية</p>
+                            </div>
+                        </div>
+                        <div class="conditional-block" data-when="heard=أخرى">
+                            <div class="form-group sub-block" data-req="text">
+                                <label class="q-label">اذكر المصدر</label>
+                                <input type="text" class="q-input" name="heardOther">
+                                <p class="error-text">يرجى ذكر المصدر</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mt-5">
+                        <div class="form-group" data-req="check">
+                        <label class="agreement-box"><input type="checkbox" name="dataConsent"><span class="text-sm font-bold text-[#002670]">أقر وأوافق على مشاركة بياناتي المقدمة في هذا النموذج بغرض الفرز والتقييم وغير ذلك من الأغراض المتعلقة بإجراءات المشاركة في الملتقى العلمي السابع عشر <span class="text-red-500">(إلزامي)</span></span></label>
+                        <p class="error-text">يجب الموافقة على هذا الإقرار</p>
+                        </div>
+                        <div class="form-group" data-req="check">
+                        <label class="agreement-box"><input type="checkbox" name="ackTerms"><span class="text-sm font-bold text-[#002670]">أُقر بقراءة الشروط والضوابط العامة للمشاركة في الملتقى العلمي السابع عشر والموافقة عليها <span class="text-red-500">(إلزامي)</span></span></label>
+                        <p class="error-text">يجب الموافقة على هذا الإقرار</p>
+                        </div>
+                        <div class="form-group" data-req="check">
+                        <label class="agreement-box"><input type="checkbox" name="ackAccuracy"><span class="text-sm font-bold text-[#002670]">أقر وأتعهد بصحة البيانات المدخلة والملفات المرفقة <span class="text-red-500">(إلزامي)</span></span></label>
+                        <p class="error-text">يجب الموافقة على هذا الإقرار</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flex justify-between mt-8 btn-group">
+                    <button type="button" onclick="back(5)"
+                        class="btn-secondary px-8 py-3 rounded-xl font-bold">السابق</button>
+                    <button type="submit" id="submitBtn"
+                        class="btn-primary px-12 py-3 rounded-xl font-bold text-lg shadow-lg">إرسال المشاركة</button>
+                </div>
+            </div>
+
+            <div class="progress" id="progress" style="display:none"><div></div></div>
+            <div id="msg" role="status" class="mt-6 text-center hidden p-4 rounded-xl font-bold text-sm leading-relaxed"></div>
+        </form>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+        const app = initializeApp({
+            apiKey: "AIzaSyAWTx0xMdZEFcI9d_gB-Qw_atFXftXHL9U",
+  authDomain: "sf17-public.firebaseapp.com",
+  databaseURL: "https://sf17-public-default-rtdb.firebaseio.com",
+  projectId: "sf17-public",
+  storageBucket: "sf17-public.firebasestorage.app",
+  messagingSenderId: "964422715112",
+  appId: "1:964422715112:web:a360853870ca973cbfab5d",
+  measurementId: "G-E63BWXTVTZ"
+        });
+        window.firebaseDB = { db: getDatabase(app), ref, get };
+    </script>
+
+    <script src="/web/js/config.js"></script>
+    <script src="/web/js/catalog.js"></script>
+    <script>
+        // ============================================================
+        // الإعدادات: الروابط في js/config.js والمحاور والمسارات في js/catalog.js
+        // ============================================================
+        const CONFIG = window.SF17_CONFIG || {};
+        const TOTAL_STEPS = [1, 2, 3, 4, 5];
+        const PENDING_KEY = 'sf17.pending';
+
+        const form = document.getElementById('partForm');
+        const $ = id => document.getElementById(id);
+        const val = n => form.querySelector(`[name="${n}"]`)?.value.trim() || '';
+        const checked = n => form.querySelector(`input[name="${n}"]:checked`)?.value || '';
+        const isGroup = () => checked('submitter') === SF17.GROUP_VALUE;
+        const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const category = () => SF17.byProp(SF17.CATEGORIES, 'name', checked('axis'));
+        const track = () => SF17.byProp(category()?.tracks, 'name', checked('track'));
+        const selection = () => SF17.resolveSelection(checked('axis'), checked('track'), checked('variant'), checked('participationStage'));
+
+        // رابط مستند: لا ننشئ روابط وهمية؛ يظهر النص كغير متاح حتى يُضاف الرابط
+        function docLink(url, text) {
+            return /^https?:\/\//i.test(url || '')
+                ? `<a class="tpl-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`
+                : `<span class="tpl-pending">${esc(text)} (سيتوفر الرابط قريبًا)</span>`;
+        }
+        document.querySelectorAll('[data-tpl]').forEach(el => el.innerHTML = docLink(CONFIG.links?.[el.dataset.tpl], el.textContent));
+        $('heardCollege').insertAdjacentHTML('beforeend', SF17.CAMPAIGN_COLLEGES.map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join(''));
+
+        // ============================================================
+        // بناء المحاور والمسارات والملفات من ملف الإعدادات
+        // ============================================================
+        function radioGroup(label, name, options, error) {
+            return `<div class="form-group sub-block" data-req="radio">
+                ${label ? `<label class="q-label">${esc(label)}</label>` : ''}
+                <div class="grid grid-cols-1 gap-3">${options.map(o => `<label class="option-card p-3.5 rounded-xl flex items-center gap-3"><input type="radio" name="${name}" value="${esc(o.value)}"><span class="text-sm font-bold">${esc(o.text)}</span></label>`).join('')}</div>
+                <p class="error-text">${esc(error)}</p></div>`;
+        }
+        const notesBox = (notes, title) => `<div class="helper-note" style="margin:.5rem 0 0">${title ? esc(title) : ''}<ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+
+        $('categoryOptions').innerHTML = SF17.CATEGORIES.map(c => `<label class="option-card p-4 rounded-xl"><input type="radio" name="axis" value="${esc(c.name)}"><h3 class="font-bold text-[#0084BD]">${esc(c.name)}</h3></label>`).join('');
+
+        function renderCategory() {
+            const c = category();
+            let html = '';
+            if (c?.description) {
+                html += `<div class="intro-box sub-block" style="margin-bottom:0"><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p>
+                    ${c.conditions ? `<p class="mt-2">${docLink(CONFIG.links?.[c.conditions.link], c.conditions.text)}</p>` : ''}</div>`;
+            }
+            if (c?.tracks.length) html += radioGroup('مشاركتي من ضمن مسار:', 'track', c.tracks.map(t => ({ value: t.name, text: t.name })), 'يرجى اختيار المسار');
+            if (c?.stageQuestion) html += radioGroup(c.stageQuestion.label, 'participationStage', c.stageQuestion.options.map(o => ({ value: o, text: o })), 'يرجى اختيار مرحلة المشاركة');
+            $('categoryDetails').innerHTML = html;
+            renderVariants();
+        }
+        function renderVariants() {
+            const v = track()?.variants;
+            $('variantBox').innerHTML = v ? radioGroup('', 'variant', v.map(o => ({ value: o.id, text: o.name })), 'يرجى اختيار نوع المشاركة') : '';
+            renderFiles();
+        }
+        // يعاد بناء حقول الملفات عند تغيير المسار أو نوع المشاركة، فتُمسح الملفات غير المتوافقة
+        let filesSignature = '';
+        function renderFiles() {
+            const t = track(), variant = SF17.byProp(t?.variants, 'id', checked('variant'));
+            const formId = variant ? variant.form : t ? t.form : category()?.form;
+            const signature = formId ? `${t?.code || category().code}|${variant?.id || ''}|${formId}` : '';
+            if (signature === filesSignature) return;
+            filesSignature = signature;
+            const def = SF17.FORMS[formId];
+            if (!def) { $('fileFields').innerHTML = ''; return; }
+            let links = CONFIG.links?.[t?.code || category().code] || {};
+            if (variant) links = links[variant.id] || {};
+            let html = def.notes ? `<div style="margin-bottom:1.25rem">${notesBox(def.notes)}</div>` : '';
+            html += def.items.map(item => {
+                if (item.type === 'download') {
+                    return `<div class="form-group"><span class="q-label">${esc(item.text)}</span><p class="text-xs flex flex-wrap gap-4">${item.versions.map(v => docLink(links[v.link], v.label)).join('')}</p></div>`;
+                }
+                const accept = item.accept.map(e => '.' + e).join(',');
+                return `<div class="form-group" data-req="file">
+                    <label class="q-label">${esc(item.label)}${item.hint ? ` <span class="text-gray-500 font-normal">${esc(item.hint)}</span>` : ''}</label>
+                    ${item.template ? `<p class="text-xs mb-2">${docLink(links[item.template.link], item.template.text)}</p>` : ''}
+                    <div class="file-box"><input type="file" name="file_${item.key}" data-field="${item.key}" accept="${accept}" ${item.multiple ? 'multiple' : ''}></div>
+                    <p class="error-text">${esc(item.error)}</p>
+                    ${item.notes ? notesBox(item.notes, 'ملاحظة:') : ''}</div>`;
+            }).join('');
+            $('fileFields').innerHTML = html;
+        }
+
+        function fieldFor(key) {
+            if (key === 'participants') return SF17.PARTICIPANTS_FIELD;
+            return SF17.byProp(selection().fields, 'key', key);
+        }
+        function showFileInfo(input) {
+            const group = input.closest('.form-group');
+            group.querySelector('.file-info')?.remove();
+            if (!input.files.length) return;
+            const names = Array.from(input.files).map(f => `${esc(f.name)} <span dir="ltr">(${(f.size / 1048576).toFixed(2)} MB)</span>`).join('<br>');
+            input.closest('.file-box').insertAdjacentHTML('afterend', `<div class="file-info">الملف المختار: ${names}<button type="button" data-remove="${input.name}">إزالة</button></div>`);
+        }
+        form.addEventListener('click', e => {
+            const name = e.target.dataset?.remove;
+            if (!name) return;
+            const input = form.querySelector(`input[name="${name}"]`);
+            input.value = '';
+            showFileInfo(input);
+        });
+
+        // ============================================================
+        // التنقل — الخطوة 2 للمجموعات فقط، والخطوة 4 للمسارات التي لها ملفات
+        // ============================================================
+        let current = 1;
+        const hasFiles = () => {
+            const c = category(), t = track();
+            if (!c) return true;
+            if (!c.tracks.length) return !!c.form;
+            return !t || !!(t.form || t.variants);
+        };
+        const stepList = () => TOTAL_STEPS.filter(s => (s !== 2 || isGroup()) && (s !== 4 || hasFiles()));
+
+        function renderStepper() {
+            const list = stepList();
+            $('stepper').innerHTML = list.map((s, i) =>
+                `<div class="step-item ${s === current ? 'active' : ''} ${s < current ? 'completed' : ''}">${i + 1}</div>`).join('');
+            $('stepperSection').style.display = current === 1 ? 'none' : 'block';
+        }
+        function show(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.toggle('active', +s.dataset.step === step));
+            current = step;
+            if (step === 4) {
+                const sel = selection();
+                $('trackTitle').textContent = sel.trackName ? sel.trackName + (sel.variant ? ' - ' + sel.variant.name : '') : 'ملفات المشاركة';
+            }
+            msg.className = 'hidden';
+            renderStepper();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        async function go(step) {
+            if (!validateStep(step)) return;
+            if (step === 1 && !await mayStart()) return;
+            const list = stepList();
+            show(list[list.indexOf(step) + 1]);
+        }
+        function back(step) {
+            const list = stepList();
+            show(list[list.indexOf(step) - 1]);
+        }
+
+        // ============================================================
+        // الحقول الشرطية: data-when="name=قيمة1|قيمة2"
+        // ============================================================
+        function resetBlock(block) {
+            block.querySelectorAll('input, textarea, select').forEach(el => {
+                if (el.type === 'radio' || el.type === 'checkbox') { el.checked = false; el.closest('.option-card')?.classList.remove('selected'); }
+                else el.value = '';
+                if (el.type === 'file') showFileInfo(el);
+            });
+            block.querySelectorAll('.has-error').forEach(g => g.classList.remove('has-error'));
+        }
+        function syncConditionals() {
+            document.querySelectorAll('[data-when]').forEach(b => {
+                const [name, vals] = b.dataset.when.split('=');
+                const on = vals.split('|').includes(checked(name));
+                if (!on && b.classList.contains('active')) resetBlock(b);
+                b.classList.toggle('active', on);
+            });
+        }
+        form.addEventListener('change', e => {
+            const input = e.target;
+            if (input.matches('input[type="radio"]')) {
+                form.querySelectorAll(`input[name="${input.name}"]`).forEach(i => i.closest('.option-card')?.classList.toggle('selected', i.checked));
+                input.closest('.form-group')?.classList.remove('has-error');
+                if (input.name === 'axis') renderCategory();
+                if (input.name === 'track') renderVariants();
+                if (input.name === 'variant') renderFiles();
+                if (input.name === 'submitter' && !isGroup()) resetBlock(document.querySelector('.form-step[data-step="2"]'));
+            }
+            if (input.matches('input[type="radio"], input[type="checkbox"]')) {
+                syncConditionals();
+                renderStepper();
+                input.closest('.form-group')?.classList.remove('has-error');
+            }
+            if (input.type === 'file') {
+                showFileInfo(input);
+                const group = input.closest('.form-group');
+                group.classList.toggle('has-error', input.files.length > 0 && !checkGroup(group));
+            }
+        });
+        form.addEventListener('input', e => {
+            if (e.target.type !== 'file') e.target.closest('.form-group')?.classList.remove('has-error');
+            if (e.target.name === 'phone') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        // ============================================================
+        // التحقق
+        // ============================================================
+        function checkGroup(g) {
+            const t = g.dataset.req;
+            const el = g.querySelector('input, textarea, select');
+            const v = el?.value.trim() || '';
+            switch (t) {
+                case 'radio': return !!g.querySelector('input:checked');
+                case 'check': return !!g.querySelector('input:checked');
+                case 'select': return !!v;
+                case 'number': return Number.isInteger(+v) && +v >= 2 && +v <= 50;
+                case 'name-ar': return /^[؀-ۿ\s]+$/.test(v) && v.split(/\s+/).length >= 4;
+                case 'name-en': return /^[A-Za-z\s'’-]+$/.test(v) && v.split(/\s+/).length >= 4;
+                case 'nid': return nidOk(v);
+                case 'phone': return /^05\d{8}$/.test(v);
+                case 'email': return SF17.isUniversityEmail(v);
+                case 'file': {
+                    const field = fieldFor(el.dataset.field);
+                    const files = Array.from(el.files || []);
+                    const error = !files.length ? field.error
+                        : files.length > SF17.MAX_FILES_PER_FIELD ? 'عدد الملفات أكبر من المسموح'
+                            : files.map(f => SF17.validateFile(field, f)).find(Boolean);
+                    g.querySelector('.error-text').textContent = error || field.error;
+                    return !error;
+                }
+                default: return v.length >= 2;
+            }
+        }
+        function validateStep(step) {
+            const scope = document.querySelector(`.form-step[data-step="${step}"]`);
+            let ok = true;
+            scope.querySelectorAll('.form-group[data-req]').forEach(g => {
+                const hidden = g.closest('.conditional-block:not(.active)');
+                if (hidden || checkGroup(g)) g.classList.remove('has-error'); else { g.classList.add('has-error'); ok = false; }
+            });
+            if (step === 3 && ok) {
+                const c = category(), t = track();
+                if (c?.closed || t?.closed) { ok = false; showMsg('التسجيل في هذا الاختيار غير متاح حالياً', 'err'); }
+            }
+            if (!ok) scope.querySelector('.has-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return ok;
+        }
+
+        // ============================================================
+        // الإرسال — كل الحفظ والترقيم والرفع يتم في الخادم
+        // ============================================================
+        const msg = $('msg');
+        const submitBtn = $('submitBtn');
+        function showMsg(html, kind, box = msg) {
+            const c = { info: 'bg-blue-50 text-blue-700 border border-blue-100', err: 'bg-red-50 text-red-700 border border-red-100' }[kind];
+            box.innerHTML = html; box.className = `mt-6 text-center p-4 rounded-xl font-bold text-sm block ${c}`;
+        }
+        function showSuccess() {
+            document.querySelector('.form-card').innerHTML = `
+    <div class="p-10 md:p-16 text-center space-y-6">
+      <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6"><i class="fas fa-check text-4xl"></i></div>
+      <h2 class="text-3xl font-bold text-[#002670]">تم استلام مشاركتك!</h2>
+      <p class="text-gray-600 text-lg leading-relaxed">سيتم مراجعة المشاركة والتواصل معك قريباً.</p>
+      <button onclick="location.reload()" class="btn-primary w-full md:w-auto px-12 py-3 rounded-xl font-bold shadow-lg mx-auto">إغلاق</button>
+    </div>`;
+        }
+
+        let apiUrl = CONFIG.apiUrl || '';
+        async function getApiUrl() {
+            if (apiUrl) return apiUrl;
+            for (let i = 0; i < 20 && !window.firebaseDB; i++) await sleep(150);
+            try {
+                const { db, ref, get } = window.firebaseDB;
+                const snap = await get(ref(db, 'config/appConfig/registrationApiUrl'));
+                if (snap.exists()) apiUrl = snap.val();
+            } catch (ex) { console.warn('Config load failed:', ex); }
+            return apiUrl;
+        }
+
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        class ApiError extends Error { constructor(code, message) { super(message); this.code = code; } }
+        async function api(payload, attempts = 4) {
+            const url = await getApiUrl();
+            if (!url) throw new ApiError('CONFIG', 'خدمة التسجيل غير مفعلة بعد، يرجى التواصل مع إدارة الملتقى');
+            for (let i = 1; ; i++) {
+                try {
+                    // text/plain يتجنب طلب preflight الذي لا يدعمه Apps Script
+                    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
+                    const j = await r.json();
+                    if (!j.ok) throw new ApiError(j.code, j.message);
+                    return j;
+                } catch (ex) {
+                    const retryable = !(ex instanceof ApiError) || ['BUSY', 'SERVER', 'UPLOAD'].includes(ex.code);
+                    if (!retryable || i >= attempts) throw ex instanceof ApiError ? ex : new ApiError('NETWORK', 'تعذر الاتصال، تحقق من الإنترنت وحاول مرة أخرى');
+                    await sleep(1000 * i * i);
+                }
+            }
+        }
+
+        const randomHex = bytes => Array.from(crypto.getRandomValues(new Uint8Array(bytes)), b => b.toString(16).padStart(2, '0')).join('');
+        // معرف الإرسال يحفظ حتى تكتمل العملية، فلا ينشأ طلب مكرر عند إعادة المحاولة
+        let pending = null;
+        try { pending = JSON.parse(localStorage.getItem(PENDING_KEY)); } catch (ex) { /* التخزين غير متاح */ }
+        function savePending(value) {
+            pending = value;
+            try { value ? localStorage.setItem(PENDING_KEY, JSON.stringify(value)) : localStorage.removeItem(PENDING_KEY); } catch (ex) { }
+        }
+
+        // يجمع البيانات الظاهرة فقط؛ لا ترسل أي قيمة من حقل مخفي
+        function buildPayload() {
+            const sel = selection();
+            const heard = checked('heard');
+            const when = (cond, value) => cond ? value : '';
+            return {
+                nationalId: val('nationalId'), members: isGroup() ? Array.from(form.querySelectorAll('[name="memberNid"]')).map(i => ({ nationalId: i.value.trim() })) : [], nameAr: val('nameAr'), nameEn: val('nameEn'), phone: val('phone'), email: SF17.normalizeEmail(val('email')),
+                disability: checked('disability'), disabilityDetails: when(checked('disability') === 'نعم', val('disabilityDetails')),
+                stage: val('stage'), college: val('college'), level: val('level'),
+                submitter: checked('submitter'),
+                participantsCount: isGroup() ? +val('participantsCount') : 1,
+                axis: sel.category.name, track: sel.track?.name || '', variant: sel.variant?.id || '', participationStage: sel.stage,
+                aiUsed: checked('aiUsed'), aiDetails: when(checked('aiUsed') === 'نعم', val('aiDetails')),
+                heard,
+                heardDetails: heard === SF17.HEARD.faculty
+                    ? { name: val('facultyName'), college: val('facultyCollege'), department: val('facultyDept') }
+                    : when(heard === SF17.HEARD.other, val('heardOther')),
+                heardCollegeCode: when(heard === SF17.HEARD.campaign, val('heardCollege')),
+                heardClubName: when(heard === SF17.HEARD.club, val('heardClubName')),
+                dataConsent: true, ackTerms: true, ackAccuracy: true
+            };
+        }
+        function selectedFiles() {
+            const keys = (isGroup() ? ['participants'] : []).concat(selection().fields.map(f => f.key));
+            return keys.flatMap(key => Array.from(form.querySelector(`input[data-field="${key}"]`).files, file => ({ field: key, file })));
+        }
+
+        function showAlready(state) {
+            const text = state === 'incomplete'
+                ? 'مرفقات طلبك لم تكتمل. أكمل من نفس الجهاز والمتصفح، أو تواصل مع إدارة الملتقى'
+                : 'تم استلام مشاركتك وهي حالياً قيد المراجعة';
+            document.querySelector('.form-card').innerHTML = `
+    <div class="p-10 md:p-16 text-center space-y-6" role="alert">
+      <div class="w-24 h-24 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6"><i class="fas fa-triangle-exclamation text-4xl" style="color:var(--danger)"></i></div>
+      <h2 class="text-3xl md:text-4xl font-bold text-[#002670] leading-relaxed">لديك طلب مسجل مسبقاً</h2>
+      <p class="text-gray-600 text-lg leading-relaxed">${text}</p>
+      <button onclick="location.reload()" class="btn-primary w-full md:w-auto px-12 py-3 rounded-xl font-bold shadow-lg mx-auto">إغلاق</button>
+    </div>`;
+        }
+
+        // ============================================================
+        // فحص التسجيل المسبق: يبدأ في الخلفية دون أي مؤشر ظاهر
+        // ============================================================
+        const CHECK_WAIT_MS = 6000;
+        const checks = new Map();
+        const identity = () => {
+            const email = SF17.normalizeEmail(val('email')), phone = val('phone');
+            return SF17.isUniversityEmail(email) && /^05\d{8}$/.test(phone) ? { email, phone } : null;
+        };
+        function checkRegistered() {
+            const who = identity();
+            if (!who) return Promise.resolve(null);
+            const key = who.email + '|' + who.phone;
+            if (!checks.has(key)) {
+                const auth = pending ? { submissionId: pending.submissionId, secret: pending.secret } : {};
+                // عند تعذر الفحص يكمل المستخدم، ويبقى الخادم يمنع التكرار عند الإرسال
+                checks.set(key, api({ action: 'check', ...who, ...auth }, 1).then(r => r.state, () => { checks.delete(key); return null; }));
+            }
+            return checks.get(key);
+        }
+        const isBlocked = state => state === 'registered' || state === 'incomplete';
+        form.addEventListener('focusout', e => { if (e.target.name === 'email' || e.target.name === 'phone') checkRegistered(); });
+
+        let starting = false;
+        async function mayStart() {
+            if (starting) return false;
+            starting = true;
+            try {
+                const asked = JSON.stringify(identity());
+                const check = checkRegistered();
+                const state = await Promise.race([check, sleep(CHECK_WAIT_MS)]);
+                // تغيرت البيانات أثناء الانتظار: يضغط المستخدم من جديد
+                if (JSON.stringify(identity()) !== asked || current !== 1) return false;
+                if (isBlocked(state)) { showAlready(state); return false; }
+                // رد متأخر: نوقف المستخدم فور وصوله
+                if (state === undefined) check.then(late => { if (isBlocked(late) && !busy && JSON.stringify(identity()) === asked) showAlready(late); });
+                return validateStep(1);
+            } finally { starting = false; }
+        }
+
+        // ============================================================
+        // رفع المرفقات ضمن زر الإرسال: على أجزاء، مع الاستئناف
+        // ============================================================
+        const toBase64 = blob => new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result).split(',')[1]);
+            r.onerror = () => rej(new ApiError('READ', 'تعذرت قراءة الملف، يرجى اختياره من جديد'));
+            r.readAsDataURL(blob);
+        });
+        async function uploadOne(auth, index, file, progress) {
+            const base = { ...auth, index };
+            const start = () => api({ action: 'uploadStart', ...base, file: { name: file.name, size: file.size, type: file.type } });
+            let state = await start(), restarts = 0, failures = 0;
+            while (!state.done) {
+                const offset = state.offset;
+                progress(offset);
+                try {
+                    const data = await toBase64(file.slice(offset, offset + SF17.CHUNK_BYTES));
+                    state = await api({ action: 'chunk', ...base, offset, data }, 1);
+                    if (state.restart) { if (++restarts > 3) throw new ApiError('UPLOAD', 'تعذر رفع الملف'); state = await start(); }
+                } catch (ex) {
+                    if (!['NETWORK', 'UPLOAD', 'SERVER', 'BUSY'].includes(ex.code) || ++failures > 4) throw ex;
+                    await sleep(1500 * failures);
+                    state = await start(); // نسأل الخادم عن آخر موضع تم استلامه
+                }
+            }
+        }
+        // يربط الملفات المختارة بمرفقات الطلب المحفوظ (بالاسم والحجم أولاً ثم بالترتيب)
+        function matchFiles(remote, selected) {
+            const pool = [...selected], chosen = [];
+            const take = (r, test) => {
+                const i = pool.findIndex(s => s.field === r.field && test(s.file));
+                if (i >= 0) chosen[r.index] = pool.splice(i, 1)[0].file;
+            };
+            remote.forEach(r => take(r, f => f.name === r.originalName && f.size === r.size));
+            remote.forEach(r => { if (!chosen[r.index]) take(r, () => true); });
+            if (pool.length || remote.some(r => !chosen[r.index])) {
+                throw new ApiError('FILES', `عدد الملفات لا يطابق طلبك المحفوظ. اختر ${remote.length} ملفات كما في المرة الأولى`);
+            }
+            return chosen;
+        }
+        async function uploadAll(auth, remote, selected) {
+            const chosen = matchFiles(remote, selected);
+            const todo = remote.filter(f => !f.done);
+            const total = todo.reduce((a, f) => a + chosen[f.index].size, 0) || 1;
+            const bar = $('progress'), failed = [];
+            let sent = 0, n = 0;
+            bar.style.display = 'block'; bar.firstElementChild.style.width = '0';
+            for (const f of todo) {
+                const file = chosen[f.index];
+                showMsg(`جاري رفع الملفات (${++n}/${todo.length}) <i class="fas fa-spinner fa-spin ml-2"></i><br>لا تغلق الصفحة`, 'info');
+                try {
+                    await uploadOne(auth, f.index, file, offset => bar.firstElementChild.style.width = Math.round((sent + offset) * 100 / total) + '%');
+                } catch (ex) { console.error(ex); failed.push(`${f.label}: ${ex.message}`); }
+                sent += file.size;
+                bar.firstElementChild.style.width = Math.round(sent * 100 / total) + '%';
+            }
+            bar.style.display = 'none';
+            return failed;
+        }
+
+        // أثناء الإرسال يقفل النموذج، وبعد حفظ الطلب تبقى البيانات مقفلة ويمكن تغيير الملفات فقط
+        let busy = false, saved = false;
+        function lockForm() {
+            form.querySelectorAll('.form-step input, .form-step select, .form-step textarea, .form-step button')
+                .forEach(el => el.disabled = busy || (saved && el.matches('input:not([type=file]), select, textarea')));
+        }
+        window.addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (current !== 5) { go(current); return; }
+            if (busy) return;
+            for (const step of stepList()) {
+                if (!validateStep(step)) { show(step); validateStep(step); return; }
+            }
+            const data = buildPayload(), files = selectedFiles();
+            busy = true; lockForm();
+            showMsg('جاري إرسال المشاركة <i class="fas fa-spinner fa-spin ml-2"></i>', 'info');
+            try {
+                if (!await getApiUrl()) throw new ApiError('CONFIG', 'خدمة التسجيل غير مفعلة بعد، يرجى التواصل مع إدارة الملتقى');
+                // محاولة محفوظة لشخص آخر على نفس الجهاز لا يعاد استخدامها
+                if (!pending || (pending.email !== data.email && pending.phone !== data.phone)) {
+                    savePending({ submissionId: randomHex(16), secret: randomHex(32), email: data.email, phone: data.phone });
+                }
+                const auth = { submissionId: pending.submissionId, secret: pending.secret };
+                const state = await api({
+                    action: 'register', ...auth, data,
+                    files: files.map(f => ({ field: f.field, name: f.file.name, size: f.file.size, type: f.file.type }))
+                });
+                saved = true;
+                const failed = state.complete ? [] : await uploadAll(auth, state.files, files);
+                if (!failed.length) { busy = false; savePending(null); showSuccess(); return; }
+                showMsg(`تم حفظ طلبك، لكن تعذر رفع بعض المرفقات:<br>${failed.map(esc).join('<br>')}<br>اضغط «إرسال المشاركة» مرة أخرى لإكمال الرفع`, 'err');
+            } catch (ex) {
+                console.error(ex);
+                $('progress').style.display = 'none';
+                if (ex.code === 'ALREADY') { busy = false; savePending(null); showAlready('registered'); return; }
+                if (ex.code === 'INCOMPLETE') { busy = false; showAlready('incomplete'); return; }
+                showMsg(esc(ex.message || 'تعذر إرسال المشاركة'), 'err');
+            }
+            busy = false; lockForm();
+        });
+        const nidOk = v => { if (!/^[12]\d{9}$/.test(v)) return false; let s = 0; for (let i = 0; i < 10; i++) { let d = +v[i]; if (i % 2 === 0) { d *= 2; if (d > 9) d -= 9; } s += d; } return s % 10 === 0; };
+        function renderMembers() {
+            const n = Math.min(Math.max(+val('participantsCount') || 2, 2), 50) - 1, box = $('membersBox');
+            const old = Array.from(box.querySelectorAll('input'), i => i.value);
+            box.innerHTML = Array.from({ length: n }, (_, i) => `<div class="form-group" data-req="nid"><label class="q-label">رقم هوية العضو ${i + 1}</label><input class="q-input" name="memberNid" dir="ltr" inputmode="numeric" maxlength="10" value="${esc(old[i] || '')}"><p class="error-text">رقم الهوية غير صحيح</p></div>`).join('');
+        }
+        form.addEventListener('input', e => {
+            if (e.target.name === 'participantsCount') renderMembers();
+            if (e.target.name === 'nationalId' || e.target.name === 'memberNid') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        });
+        renderMembers();
+
+        syncConditionals();
+    </script>
+</body>
+
+</html> 

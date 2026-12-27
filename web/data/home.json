@@ -1,0 +1,13 @@
+{
+ "about": {"vision": "", "mission": "", "goals": []},
+"team": {"name":"عبدالعزيز الاحمري","role":"رئيس الملتقى","photo":"/img/sf17-logo.png","bio":"test","children":[]},
+"tracks": [{"name":"","summary":"","details":"","icon":"🔬","color":"#0084BD"}],
+"stats": [{"label":"عدد المشاركات","value":0}],
+"timeline": [{"title":"فتح التسجيل","date":"2027-01-01"},{"title":"فتح التسجيل","date":"2027-01-01"},{"title":"فتح التسجيل","date":"2027-01-01"},{"title":"فتح التسجيل","date":"2027-01-01"},{"title":"فتح التسجيل","date":"2027-01-01"}],
+"news": [{"title":"","date":"2027-01-01","summary":"","body":"","image":"/img/sf17-logo.png"},{"title":"title","date":"2027-01-01","summary":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo delectus ipsum voluptatibus molestias alias nisi quae nesciunt corrupti officia consectetur eius aspernatur fuga, cupiditate minus! Quas tempore magni sunt dolores?","body":"","image":"/img/sf17-logo.png"}],
+ "faq": [
+  {"q": "كيف يمكن متابعة حالة المشاركة؟", "a": "سجّل الدخول إلى لوحة التحكم ثم افتح «مشاركاتي»."},
+  {"q": "كم مشاركة يمكنني تقديمها؟", "a": "يمكنك تقديم 4 مشاركات كحد أقصى."}
+ ],
+ "links": {"email": "", "social": [], "guide": "", "privacy": "", "terms": ""}
+}
